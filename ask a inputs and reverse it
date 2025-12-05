@@ -1,0 +1,73 @@
+package garage;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Test{
+
+    public static void main (String [] args )
+    {
+
+        System.out.println("please enter the no or type exit");
+        Scanner scanner = new Scanner(System.in);
+        
+        
+        
+        ArrayList<Integer> number = new ArrayList<>();
+        
+        
+        while (true)
+            {   
+                System.out.print("Input :: ");
+                String text = scanner.next();
+
+
+            if (text.equalsIgnoreCase("exit"))
+            {break ;}
+
+            try 
+            {
+                int no = Integer.parseInt(text);
+                number.add(no);
+                
+            }
+
+            catch(NumberFormatException e)
+            {
+                System.out.println("invalid input :: please enter the no or type exit");
+            }
+        }
+
+        System.out.println("-----------------------");
+        System.out.println("The simple array ::  ");
+        System.out.println(number);
+        revesrearr(number, 0);
+        System.out.println("-------------------------");
+        System.out.println("The reverse array :: ");
+        System.out.println(number);
+    }
+
+
+
+    public static void revesrearr(ArrayList<Integer> number,int i )
+    { 
+
+        if (i >= number.size()/2)
+        {return ;}
+
+
+
+
+        int tempsun = number.get(i) + number.get(number.size()- (i+1));
+        number.set(number.size() - (i+1), number.get(i));
+        revesrearr(number, i+1);
+        
+        number.set(i, tempsun - number.get( number.size() - (i+1)));
+
+
+
+        
+    }
+}
+
+
+
